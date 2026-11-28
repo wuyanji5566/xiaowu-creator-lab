@@ -16,6 +16,13 @@
   ].join(',');
 
   const targets = [...main.querySelectorAll(revealSelector)];
+  // Use 10K's light SVG ink-flow effect as a shared chapter marker on internal pages.
+  if (!reduced) {
+    main.querySelectorAll('.page-heading, .about-header, .detail-header').forEach((heading) => {
+      heading.dataset.fx = 'paths';
+      heading.dataset.fxLines = '5';
+    });
+  }
   targets.forEach((node, index) => {
     node.dataset.studioReveal = /img|figure|visual|image|portrait|cover/i.test(node.className || node.tagName)
       ? 'image'
