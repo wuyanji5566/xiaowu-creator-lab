@@ -104,3 +104,5 @@ dialog{border:1px solid #d7ccbb;max-width:min(92vw,500px);background:var(--paper
   .is-scrubbing .scroll-film.ready {opacity:1}
   .is-scrubbing .featured-meta {position:absolute;bottom:0;width:100%}
 }
+
+.student-practice{padding-top:100px;padding-bottom:120px;background:#111110}.student-practice-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px 40px}.student-practice-grid article:first-child{grid-row:span 2}.student-practice-grid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#242321;margin-bottom:20px}.student-practice-grid h3{font-size:clamp(28px,3vw,42px);margin:8px 0}.student-practice-grid article p:not(.eyebrow){color:var(--muted);font-size:16px;line-height:1.8}.student-practice-note{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}@media(max-width:760px){.student-practice{padding-top:75px;padding-bottom:85px}.student-practice-grid{display:block}.student-practice-grid article{margin-bottom:42px}.student-practice-grid article:first-child{margin-bottom:42px}}
