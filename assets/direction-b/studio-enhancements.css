@@ -244,6 +244,8 @@
 .reel-track { scroll-padding-inline: 8px; align-items: flex-start; }
 .reel-card { scroll-snap-stop: always; }
 .reel-card--landscape video { height: auto; aspect-ratio: 16 / 9; max-height: none; object-fit: cover; }
+.reel-card--archive .reel-detail-link { display: inline-block; margin-top: 12px; color: #e2b58e; font-size: 13px; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.reel-card--archive .reel-detail-link:hover { color: #fff2df; }
 .reel-card:focus-within { outline: 2px solid #d88d4e; outline-offset: 3px; }
 
 /* Scene-based motion: image reveals and short staggered entrances, never pinned. */

@@ -215,7 +215,11 @@ if (reelTrack && reelCards.length && reelProgress && reelCount) {
   };
 
   reelButtons.forEach((button) => button.addEventListener('click', () => {
-    const nextIndex = Math.min(reelCards.length - 1, Math.max(0, activeReelIndex + Number(button.dataset.reelStep)));
+    const step = Number(button.dataset.reelStep);
+    const cardWidth = reelCards[0].getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(reelTrack).columnGap) || 0;
+    const cardsPerView = Math.max(1, Math.floor((reelTrack.clientWidth + gap) / (cardWidth + gap)));
+    const nextIndex = Math.min(reelCards.length - 1, Math.max(0, activeReelIndex + step * cardsPerView));
     const left = Math.max(0, getCardOffset(reelCards[nextIndex]) - 8);
     reelTrack.scrollTo({ left, behavior: reelReduceMotion.matches ? 'auto' : 'smooth' });
   }));
