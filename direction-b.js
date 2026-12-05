@@ -104,6 +104,28 @@ if (hero && heroImage && finePointer.matches && !motionPreference.matches) {
   }, { passive: true });
 }
 
+// Chapter motion: each major section enters once as the visitor reaches it.
+// No content is hidden until IntersectionObserver is available, and reduced
+// motion keeps the original static layout intact.
+const cinematicTargets = document.querySelectorAll(
+  '.featured-work, .work-pair article, .workflow-teaser, .process-intro, .process-track, ' +
+  '.method-list li, .service-list > div, .feedback-item, .about-image, .about-copy, .contact-copy, .qr-preview'
+);
+if (!motionPreference.matches && 'IntersectionObserver' in window && cinematicTargets.length) {
+  document.documentElement.classList.add('cinematic-ready');
+  const cinematicObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('cinematic-in');
+      cinematicObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  cinematicTargets.forEach((target) => {
+    target.classList.add('cinematic-scene');
+    cinematicObserver.observe(target);
+  });
+}
+
 // Keep the poster and archive link usable on touch devices and with reduced motion.
 const filmWindow = document.querySelector('.film-window');
 const film = filmWindow?.querySelector('.scroll-film');
@@ -143,4 +165,64 @@ if (film && 'IntersectionObserver' in window) {
   filmMode.addEventListener('change', () => { filmWindow.classList.remove('is-scrubbing'); scheduleFilm(); });
   addEventListener('scroll', scheduleFilm, {passive:true});
   addEventListener('resize', scheduleFilm, {passive:true});
+}
+
+// The homepage reel stays native-scrollable; these controls add a precise,
+// keyboard-friendly way to move through the existing works without a library.
+const reelTrack = document.querySelector('.reel-track');
+const reelCards = reelTrack ? [...reelTrack.querySelectorAll('.reel-card')] : [];
+const reelProgress = document.querySelector('.reel-progress');
+const reelCount = document.querySelector('[data-reel-count]');
+const reelButtons = [...document.querySelectorAll('[data-reel-step]')];
+const reelReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if (reelTrack && reelCards.length && reelProgress && reelCount) {
+  let reelFrame = 0;
+  let activeReelIndex = -1;
+
+  const getCardOffset = (card) => {
+    const trackBox = reelTrack.getBoundingClientRect();
+    const cardBox = card.getBoundingClientRect();
+    return cardBox.left - trackBox.left + reelTrack.scrollLeft - reelTrack.clientLeft;
+  };
+
+  const syncReel = () => {
+    reelFrame = 0;
+    const max = Math.max(0, reelTrack.scrollWidth - reelTrack.clientWidth);
+    const progress = max > 0 ? Math.min(1, Math.max(0, reelTrack.scrollLeft / max)) : 0;
+    reelProgress.style.setProperty('--reel-progress', String(progress));
+    reelProgress.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+
+    const edge = reelTrack.scrollLeft + 12;
+    let nextIndex = 0;
+    reelCards.forEach((card, index) => {
+      if (getCardOffset(card) <= edge) nextIndex = index;
+    });
+
+    if (nextIndex !== activeReelIndex) {
+      activeReelIndex = nextIndex;
+      reelCount.textContent = `${String(activeReelIndex + 1).padStart(2, '0')} / ${String(reelCards.length).padStart(2, '0')}`;
+    }
+
+    reelButtons.forEach((button) => {
+      const step = Number(button.dataset.reelStep);
+      button.disabled = step < 0 ? reelTrack.scrollLeft <= 2 : reelTrack.scrollLeft >= max - 2;
+    });
+  };
+
+  const scheduleReelSync = () => {
+    if (!reelFrame) reelFrame = requestAnimationFrame(syncReel);
+  };
+
+  reelButtons.forEach((button) => button.addEventListener('click', () => {
+    const nextIndex = Math.min(reelCards.length - 1, Math.max(0, activeReelIndex + Number(button.dataset.reelStep)));
+    const left = Math.max(0, getCardOffset(reelCards[nextIndex]) - 8);
+    reelTrack.scrollTo({ left, behavior: reelReduceMotion.matches ? 'auto' : 'smooth' });
+  }));
+
+  reelTrack.addEventListener('scroll', scheduleReelSync, { passive: true });
+  window.addEventListener('resize', scheduleReelSync, { passive: true });
+  reelReduceMotion.addEventListener?.('change', scheduleReelSync);
+  reelCards.forEach((card) => card.querySelector('img')?.addEventListener('load', scheduleReelSync, { once: true }));
+  syncReel();
 }
