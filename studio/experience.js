@@ -1,5 +1,7 @@
 (() => {
  const $ = s => document.querySelector(s);
+ const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+ const navigation=$('#site-nav'), menuButton=$('.menu-toggle');
  const all = s => Array.from(document.querySelectorAll(s));
  const shelf = $('.collection'), cinema = $('#cinema'), film = cinema.querySelector('video');
  const url = new URL(location.href);
@@ -52,8 +54,42 @@
  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&navigation.classList.contains('is-open')){menuButton.click();menuButton.focus()}});
  window.addEventListener('pagehide',()=>{if(cinema.open)cinema.close();history.replaceState({...history.state,rail:shelf.scrollLeft},'')});
  window.addEventListener('pageshow',()=>{if(mode==='strip')shelf.scrollLeft=history.state?.rail||0});
- if(document.documentElement.dataset.concept==='A') import('./ink-flow.js');
+ if(document.documentElement.dataset.concept==='A') import('./ink-flow.js').catch(()=>console.warn('墨流不可用，保留静态墨纹'));
  if(reduceMotion.matches||!window.gsap)return;
+ const coverA=document.documentElement.dataset.concept==='A';
+ if(coverA){
+   const title=$('#hero-title'), role=title.querySelector('span');
+   // Keep the name as one flex item on narrow screens and preserve its accessible name.
+   title.setAttribute('aria-label',title.firstChild.textContent+' '+role.textContent);
+   const name=document.createElement('b');
+   name.textContent=title.firstChild.textContent;
+   title.firstChild.replaceWith(name);
+   for(const line of [name,role]){
+     const parts=line.textContent.match(/AI |./gu);
+     line.replaceChildren(...parts.map((part,i)=>{
+       const glyph=document.createElement('i');
+       glyph.textContent=part;
+       glyph.style.setProperty('--order',i);
+       return glyph;
+     }));
+   }
+   const hero=$('.opening');
+   const enter=()=>hero.classList.add('ink-letters');
+   if('IntersectionObserver' in window){
+     new IntersectionObserver(([entry])=>{
+       hero.classList.toggle('ink-paused',!entry.isIntersecting);
+     }).observe(hero);
+     const observer=new IntersectionObserver(entries=>{
+       for(const entry of entries)if(entry.isIntersecting){
+         entry.target.classList.add('ink-heading');
+         observer.unobserve(entry.target);
+       }
+     },{threshold:.18});
+     all('main h2,.manifesto-en').forEach(el=>observer.observe(el));
+   }
+   if(!location.hash)enter();
+   else hero.classList.add('ink-settled');
+ }
  const skip=$('#skip');
  let first=false;
  try{first=!sessionStorage.wuOpened&&!location.hash;sessionStorage.wuOpened='yes'}catch{}
@@ -64,9 +100,10 @@
    tl.from('.ink',{opacity:0,scale:mobile?1:1.12,duration:.6})
      .from('.logo b',{scale:.6,borderRadius:'50%',duration:.42},.08)
      .fromTo('.portrait img',mobile?{scale:1.045}:{clipPath:'ellipse(12% 18% at 50% 36%)'},mobile?{scale:1,duration:.65,ease:'power2.out'}:{clipPath:'ellipse(105% 105% at 50% 36%)',duration:.95,ease:'power2.out',clearProps:'clipPath'},.15)
-     .from('.voice h1',{y:14,duration:.5},.52)
      .from('.action',{x:-8,duration:.32},.82);
-   skip.onclick=()=>tl.progress(1);
+   if(!coverA)tl.from('.voice h1',{y:14,duration:.5},.52);
+   skip.onclick=()=>{tl.progress(1);$('.opening').classList.remove('ink-letters')};
+   reduceMotion.addEventListener('change',e=>{if(e.matches)tl.progress(1)});
  }
  if(window.ScrollTrigger&&matchMedia('(min-width:801px)').matches){
    gsap.registerPlugin(ScrollTrigger);
