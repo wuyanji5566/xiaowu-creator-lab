@@ -1,6 +1,6 @@
 # 伍老师｜AI 独立创造者
 
-这是伍老师个人品牌网站的公开静态版本。首页使用方向 B 的原创静态页面；作品详情和其他内页来自本机 Halo 已发布内容。Render 发布仓库根目录；仓库地址为 `wuyanji5566/xiaowu-creator-lab`。
+这是伍老师个人品牌网站的公开静态版本。首页使用万象由心评审版，维护步骤见 STUDIO.md；作品详情和其他内页来自本机 Halo 已发布内容。Render 发布仓库根目录；仓库地址为 `wuyanji5566/xiaowu-creator-lab`。
 
 ## 页面
 
@@ -11,7 +11,7 @@
 在 PowerShell 中执行：
 
 ```powershell
-cd "D:\伍老师个人网站优化\github-publish"
+cd "D:\伍老师个人网站优化\wu-studio"
 python -m http.server 5173 --bind 127.0.0.1
 ```
 
@@ -22,7 +22,7 @@ python -m http.server 5173 --bind 127.0.0.1
 作品详情与内页是公开快照。先在本机 Halo 后台更新并发布，再运行导出脚本。导出前确认 Docker 中的 Halo 正在 `http://127.0.0.1:8090/` 运行。
 
 ```powershell
-cd "D:\伍老师个人网站优化\github-publish"
+cd "D:\伍老师个人网站优化\wu-studio"
 python tools/export_halo_static.py .
 python tools/verify_static_export.py .
 ```

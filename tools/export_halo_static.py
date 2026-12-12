@@ -186,6 +186,8 @@ def main():
                 resolved = local_url(raw, BASE + path)
                 if resolved and resolved.startswith(ASSET_PREFIXES):
                     queue.append(resolved)
+    from studio_pages import style_pages
+    style_pages(args.output)
     print(f"Exported {len(pages)} pages and {len(done)} assets to {args.output}")
 
 

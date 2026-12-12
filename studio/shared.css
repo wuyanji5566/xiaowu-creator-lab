@@ -1,0 +1,9 @@
+:root{--paper:#f3f0e8;--black:#0b0b0a;--deep:#151716;--stone:#a5a29a;--red:#b64230;--copper:#b49370;--serif:"Songti SC",SimSun,serif}
+:focus-visible{outline:3px solid #df7348!important;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-new(root){animation:flow .55s ease-out both}
+::view-transition-old(root){animation:none}
+@keyframes flow{from{clip-path:ellipse(12% 4% at 48% 52%)}to{clip-path:ellipse(110% 100% at 50% 50%)}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

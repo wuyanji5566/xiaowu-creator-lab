@@ -1,0 +1,38 @@
+@import url("shared.css");
+html body{background:var(--paper)!important;color:var(--black)!important;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+body .site-header.container{width:100%;max-width:none;padding:0 4vw;background:var(--paper)!important;color:var(--black)!important;border-bottom:1px solid #8885;box-shadow:none;border-radius:0}
+body .site-header .wordmark{font-size:0!important;display:flex;align-items:center;gap:10px}
+body .site-header .wordmark:before{content:"伍";background:var(--red);font:700 22px/1 var(--serif);padding:6px;color:white}
+body .site-header .wordmark:after{content:"WU STUDIO";font:bold 15px Arial;color:var(--black)}
+body .page-heading h1,body .about-header h1{font-size:clamp(40px,6.4vw,108px)!important;line-height:1.16;letter-spacing:-.05em;text-wrap:balance}
+body .page-heading,body .about-header{margin-block:5vw;background:url(ink.webp) right bottom/46% auto no-repeat;background-blend-mode:multiply}
+body .prose p{font-size:clamp(17px,1.3vw,20px);line-height:1.95}
+body .prose h2{font-family:var(--serif);font-size:clamp(29px,3vw,52px);margin-top:2em}
+body .prose video{display:block;width:100%;max-height:80svh;background:var(--black);object-fit:contain}
+body .project,body .project img,body .project-image,body .prose :is(img,video){border-radius:0!important;box-shadow:none!important}
+body .project-image img{transition:transform .45s}
+body .project:is(:hover,:focus-within) img{transform:scale(1.035)}
+body .project-meta{font:14px monospace}
+body .contact-band{border-top:1px solid #8887;padding-block:6vw}
+@media(min-width:1000px){
+body .archive-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6vw 2vw}
+body .archive-grid .project{grid-column:span 4!important;min-width:0}
+body .archive-grid .project:nth-child(5n+1){grid-column:span 7!important}
+body .archive-grid .project:nth-child(5n+2){grid-column:span 5!important;align-self:end}
+}
+@media(max-width:800px){body .page-heading{background:none}body .project,body .prose{min-width:0;overflow-wrap:anywhere}body .site-header .wordmark:after{font-size:12px}}
+body .page-heading,body .about-header{background:none!important}
+body .page-heading:after{content:"";display:block;height:3px;width:52px;background:var(--red);margin-top:24px}
+body .site-footer.container,body .case-feature:first-of-type{background:var(--deep)!important}
+body .site-footer.container :is(a,p,span,strong,h2,div),body .case-feature:first-of-type :is(h2,h3,p,a,span,div){color:var(--paper)!important}
+body .case-feature:not(:first-of-type){background:var(--paper)!important;color:var(--black)!important}
+body .case-feature:not(:first-of-type) :is(h2,h3,p,a,span,div){color:var(--black)!important}
+body .project-meta,body .about-header p{color:#645446!important}
+@media(min-width:1000px){
+html body .listing-main .archive-grid{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important}
+html body .listing-main .archive-grid>.project{grid-column:span 4!important;display:block!important}
+html body .listing-main .archive-grid>.project:nth-child(5n+1){grid-column:span 7!important}
+html body .listing-main .archive-grid>.project:nth-child(5n+2){grid-column:span 5!important}
+}
+html body .site-header .header-contact{color:var(--black)!important;opacity:1!important}
+html body .site-header .header-contact:hover{color:var(--red)!important}
