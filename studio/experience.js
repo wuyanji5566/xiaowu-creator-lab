@@ -52,6 +52,7 @@
  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&navigation.classList.contains('is-open')){menuButton.click();menuButton.focus()}});
  window.addEventListener('pagehide',()=>{if(cinema.open)cinema.close();history.replaceState({...history.state,rail:shelf.scrollLeft},'')});
  window.addEventListener('pageshow',()=>{if(mode==='strip')shelf.scrollLeft=history.state?.rail||0});
+ if(document.documentElement.dataset.concept==='A') import('./ink-flow.js');
  if(reduceMotion.matches||!window.gsap)return;
  const skip=$('#skip');
  let first=false;
