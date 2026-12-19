@@ -178,3 +178,4 @@
     .ink-heading,.ink-letters .credo{animation-duration:.55s}
   }
 }
+#piece-55 .still img{object-fit:contain;background:#181917} .collection[data-view=wall] #piece-55 .still img{aspect-ratio:2/3} @media(min-width:801px){.collection[data-view=wall] #piece-55{grid-row:span 2}}
