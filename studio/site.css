@@ -179,3 +179,5 @@
   }
 }
 #piece-55 .still img{object-fit:contain;background:#181917} .collection[data-view=wall] #piece-55 .still img{aspect-ratio:2/3} @media(min-width:801px){.collection[data-view=wall] #piece-55{grid-row:span 2}}
+
+#piece-58 .still img{object-position:50% 45%;aspect-ratio:1.78}
