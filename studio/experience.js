@@ -7,7 +7,7 @@
  const url = new URL(location.href);
  let group = url.searchParams.get('group') || '0', mode = url.searchParams.get('view') || 'wall';
  if(!['strip','list','wall'].includes(mode)) mode='wall';
- if(!/^[0-6]$/.test(group)) group='0';
+ if(!/^[0-7]$/.test(group)) group='0';
  $('.tools').hidden=false;
  function update(save){
    shelf.dataset.view=mode;

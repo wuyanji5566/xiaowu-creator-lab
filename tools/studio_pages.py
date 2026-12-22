@@ -11,6 +11,9 @@ def style_pages(root):
             continue
         if '/studio/inner.css' not in page:
             page = page.replace('</head>', '<link rel="stylesheet" href="/studio/inner.css">\n</head>')
+        if path == root/'about.html' and 'id="workshop"' not in page:
+            entry = (root/'studio/workshop.html.inc').read_text('utf8')
+            page = page.replace('<h2>六项相互连接的能力</h2>',entry+'<h2>六项相互连接的能力</h2>',1)
         poster = posters.get('/'+path.relative_to(root).as_posix())
         if poster:
             page = re.sub('<video(?![^>]*poster=)', '<video poster="'+poster+'"',page)
