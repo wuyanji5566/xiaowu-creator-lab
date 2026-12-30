@@ -25,3 +25,6 @@
 
 ## 2026-12-30 新版 D
 默认使用电影选映版，样式在 studio/edition.css，首屏选片在 index.html 的 premiere。?concept=A 可对照原首屏。D 版开场使用 CSS 短动画，尊重减少动态效果。
+
+## 2026-12-30 四幕动效版
+本机首页 / 默认启用 studio/director.css 与 studio/director.js。/?concept=D 对比上一版，/?concept=A 回看水墨版。左右箭头切换肖像和三部影片，点击播放才加载视频，Esc 关闭播放器。手机与平板将切换画面限定在选片栏上方。首页选片来自 index.html 的 premiere，影片简介优先取作品库同一视频的首句，第二幕影片文案在 director.js 中单独设置。
