@@ -94,7 +94,7 @@
  const skip=$('#skip');
  let first=false;
  try{first=!sessionStorage.wuOpened&&!location.hash;sessionStorage.wuOpened='yes'}catch{}
- if(first){
+ if(first && document.documentElement.dataset.concept!=='D'){
    skip.hidden=false;
    const tl=gsap.timeline({onComplete(){skip.hidden=true}});
    const mobile=matchMedia('(max-width:800px)').matches;

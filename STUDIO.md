@@ -22,3 +22,6 @@
     python -m http.server 5189 --bind 127.0.0.1
 
 访问 http://127.0.0.1:5189/ 。重构前基线 5f8b19b。如需在评审目录撤回本次提交，先确认 git status --short 无输出，git log -1 确认是本次评审提交，再用 git revert --no-edit HEAD。已有后续改动时使用明确提交号，遇到冲突可用 git revert --abort。无需改线上版本。
+
+## 2026-12-30 新版 D
+默认使用电影选映版，样式在 studio/edition.css，首屏选片在 index.html 的 premiere。?concept=A 可对照原首屏。D 版开场使用 CSS 短动画，尊重减少动态效果。
