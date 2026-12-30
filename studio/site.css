@@ -181,3 +181,20 @@
 #piece-55 .still img{object-fit:contain;background:#181917} .collection[data-view=wall] #piece-55 .still img{aspect-ratio:2/3} @media(min-width:801px){.collection[data-view=wall] #piece-55{grid-row:span 2}}
 
 #piece-58 .still img{object-position:50% 45%;aspect-ratio:1.78}
+/* Recent films and series */
+.shelf .tools{align-items:flex-start;display:grid;grid-template-columns:1fr auto;gap:10px 26px}
+.shelf .tools div:last-child{border-left:1px solid var(--line);padding-left:20px}
+.shelf .tools button[aria-pressed=true]{color:#ffd1ac}
+.collection[data-view=wall] [data-shape="竖"] img{aspect-ratio:3/4;object-position:50% 40%}
+.collection[data-view=wall] [data-shape="竖"]{grid-row:span 2}
+.collection[data-view=wall] [data-shape="横"] img{aspect-ratio:16/9}
+.collection[data-view=wall] #piece-61{grid-column:span 2;grid-row:span 2}
+.collection[data-view=wall][data-filter="8"] #piece-61{grid-column:1/span 2}
+@media(max-width:1100px){
+ .shelf .tools{display:block;position:static}
+ .shelf .tools div:last-child{padding:0;border:0;border-top:1px solid var(--line);margin-top:6px}
+}
+@media(max-width:560px){
+ .collection[data-view=wall] [data-shape="竖"] img{aspect-ratio:4/5}
+ .shelf .tools{padding:6px 0}
+}

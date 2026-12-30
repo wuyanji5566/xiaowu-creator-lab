@@ -7,10 +7,11 @@
  const url = new URL(location.href);
  let group = url.searchParams.get('group') || '0', mode = url.searchParams.get('view') || 'wall';
  if(!['strip','list','wall'].includes(mode)) mode='wall';
- if(!/^[0-7]$/.test(group)) group='0';
+ if(!/^[0-9]$/.test(group)) group='0';
  $('.tools').hidden=false;
  function update(save){
    shelf.dataset.view=mode;
+   shelf.dataset.filter=group;
    $('.rail').hidden=mode!=='strip';
    all('[data-k]').forEach(el=>el.hidden=group!=='0'&&!el.dataset.k.split(' ').includes(group));
    all('[data-group],[data-layout]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.group===group||el.dataset.layout===mode)));
@@ -41,7 +42,7 @@
  shelf.onpointercancel=()=>{down=null;drag=false};
  document.addEventListener('click',e=>{
    if(drag&&shelf.contains(e.target)&&e.detail){drag=false;e.preventDefault();return}
-   const link=e.target.closest('[data-movie]');
+   const link=e.target.closest('[data-movie]') || e.target.closest('article[data-k] h3 a[href$=".mp4"]')?.closest('article').querySelector('[data-movie]');
    if(!link||!cinema.showModal||e.ctrlKey||e.metaKey)return;
    e.preventDefault();
    cinema.querySelector('strong').textContent=link.getAttribute('aria-label').replace(/^播放/,'');
