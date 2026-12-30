@@ -198,3 +198,15 @@
  .collection[data-view=wall] [data-shape="竖"] img{aspect-ratio:4/5}
  .shelf .tools{padding:6px 0}
 }
+.mast-links{display:flex;align-items:center;gap:clamp(16px,2vw,36px);white-space:nowrap}
+.mast-links a:first-child{display:inline-flex;align-items:center;gap:.35em;min-height:44px}
+.mast-links a:first-child span{color:var(--copper)}
+@media(max-width:800px){
+ .mast-links{margin-left:auto;font-size:14px}
+ .mast-links .talk{margin-left:0}
+}
+@media(max-width:410px){
+ .mast .logo{font-size:12px;gap:6px}
+ .mast-links .talk{margin-right:4px}
+}
+@media(max-width:369px){.mast .logo{font-size:0;gap:0}}
